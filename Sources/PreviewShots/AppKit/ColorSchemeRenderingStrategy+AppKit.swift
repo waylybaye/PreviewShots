@@ -153,6 +153,9 @@ final class ColorSchemeRenderingStrategy {
     didProbeWindowServerCapture = true
 
     usesWindowServerCapture = try await windowServerComposites()
+    print(usesWindowServerCapture
+      ? "PreviewShots: capturing macOS windows through the window server"
+      : "PreviewShots: no window server capture, falling back to offscreen rendering")
     guard !usesWindowServerCapture else {
       return
     }
