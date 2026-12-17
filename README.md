@@ -109,7 +109,8 @@ find "$DERIVED_DATA/Build/Products/Debug" -name PreviewsSupport.framework \
   preview's `.task` is not cancelled either; if it later creates and releases `@MainActor`
   objects, the same crash can still happen after the test has passed. Keep previews free of
   such work.
-- **Legacy `PreviewProvider`s** render only their first preview, named `Unknown_<index>`.
+- **Legacy `PreviewProvider`s** carry no source file, so only `*` selects them. Only their
+  first preview is rendered, named with the `Unknown` prefix.
 
 ## License
 
